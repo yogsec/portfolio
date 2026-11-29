@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP-Lookup.org: Analyzing IP Intelligence and DNS Security Configuration - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .blog-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+            display: block;
+        }
+        .score-table {
+            width: 100%;
+            margin-bottom: 1.5rem;
+            border-collapse: collapse;
+        }
+        .score-table th, .score-table td {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+        .score-table th {
+            background-color: #212529;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-5">IP-Lookup.org: Analyzing IP Intelligence and DNS Security Configuration</h1>
+            <p class="lead mt-3">Exploring network infrastructure and domain security configurations</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 1, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>During cybersecurity research, understanding network infrastructure is an important part of reconnaissance and security assessment. Investigating an unfamiliar IP address can reveal information about its network ownership, hosting provider, geographical location, and associated organization.</p>
+
+                <p>Similarly, examining a domain's DNS configuration can help identify security weaknesses related to email authentication, HTTPS, and other infrastructure settings.</p>
+
+                <p>For this article, I explored the functionality of IP-Lookup.org, focusing on two areas: IP intelligence and DNS security analysis. The objective is to understand what information these tools provide and how useful that information can be during practical cybersecurity research.</p>
+
+                <h2>1. IP-Lookup.org</h2>
+                <p>IP intelligence is useful when investigating internet facing infrastructure. During reconnaissance, researchers frequently encounter IP addresses through DNS records, subdomain enumeration, server responses, and other information gathering activities.</p>
+
+                <p>An IP lookup tool can help organize publicly available information associated with an address.</p>
+
+                <!-- IMAGE 1 (Page 1) -->
+                <img src="images/iplookup.png" alt="IP-Lookup.org Home Interface" class="blog-image">
+
+                <p><a href="https://www.ip-lookup.org/">IP-Lookup.org</a> provides an interface for investigating IP addresses and examining different types of network information.</p>
+
+                <h2>Understanding the Information Available</h2>
+                <p>When investigating an IP address, several data points can help establish its network context.</p>
+
+                <h3>Geolocation</h3>
+                <p>IP geolocation provides an approximate geographical location associated with an IP address. This information can help researchers understand the general region from which an address is registered or associated.</p>
+                <img src="images/geo.png" alt="IP-Lookup.org Home Interface" class="blog-image">
+
+
+                <p>However, IP geolocation should not be considered an exact physical location.</p>
+
+                <h3>ISP and Organization Identification</h3>
+                <p>Identifying the Internet Service Provider (ISP) and associated organization can provide useful context about the network behind an IP address. For example, this information may help distinguish between residential internet connections, hosting infrastructure, and networks operated by larger organizations.</p>
+
+                <h3>ASN Information</h3>
+                <p>An Autonomous System Number (ASN) identifies a network participating in internet routing. ASN information is particularly useful during infrastructure reconnaissance because it helps researchers understand network ownership and the organization responsible for announcing an IP address range.</p>
+
+                <h3>Hostname and WHOIS Information</h3>
+                <p>Hostname and WHOIS information can provide additional context about an IP address, including associated domain names and network registration details where available. These details can be useful when correlating information collected from different reconnaissance sources.</p>
+
+                <h3>Practical Relevance for Security Research</h3>
+                <p>IP intelligence can support several activities:</p>
+                <ul>
+                    <li>Reconnaissance: Investigating IP addresses discovered during authorized security assessments.</li>
+                    <li>OSINT: Correlating network ownership and infrastructure information.</li>
+                    <li>Bug Bounty Research: Understanding infrastructure associated with in scope assets.</li>
+                    <li>Network Analysis: Investigating unfamiliar IP addresses and network connections.</li>
+                </ul>
+                <p>One important consideration is that IP intelligence data depends on the underlying data sources. Geolocation, ownership, and hostname information may not always be complete or up to date. Researchers should correlate these findings with other sources before drawing conclusions.</p>
+
+                <h2>2. DNS Health Checker</h2>
+                <p>DNS is an essential component of internet infrastructure. However, DNS configuration is not limited to resolving domain names into IP addresses.</p>
+
+                <p>A domain's configuration can also affect email authentication, secure communication, and the overall security posture of its internet facing services.</p>
+
+                <p>To examine these configurations, I explored the <a href="https://www.ip-lookup.org/dns-health-checker.php">DNS Health Checker</a> provided by IP-Lookup.org.</p>
+
+                <!-- IMAGE 2 (Page 3) -->
+                <img src="images/dnshealthchecker.png" alt="DNS Health Checker Interface" class="blog-image">
+
+                <p>Unlike a basic DNS lookup utility, this tool is designed to perform multiple checks covering DNS infrastructure and related security configurations.</p>
+
+                <h2>What Does the DNS Health Checker Examine?</h2>
+                <p>The tool covers several important areas of domain security.</p>
+
+                <h3>1. DNS Infrastructure</h3>
+                <p>DNS records and infrastructure configurations are fundamental to domain availability and service discovery. Examining DNS configurations can help identify missing records, configuration problems, and potential infrastructure weaknesses. For security researchers, this information provides an initial understanding of how a domain's DNS infrastructure is configured.</p>
+
+                <h3>2. Email Security: SPF, DMARC and MTA-STS</h3>
+                <p>Email authentication is an important part of domain security. The DNS Health Checker examines three mechanisms:</p>
+                <ul>
+                    <li>SPF: Checks the Sender Policy Framework configuration, which specifies authorized mail servers for a domain.</li>
+                    <li>DMARC: Examines the domain's email authentication policy and how receiving mail servers should handle messages that fail authentication.</li>
+                    <li>MTA-STS: Checks the configuration used to enforce secure SMTP transport between supporting mail servers.</li>
+                </ul>
+                <p>These checks can help identify missing or potentially incorrect email security configurations. For example, a domain without a properly configured DMARC policy may have weaker protection against certain email spoofing scenarios.</p>
+
+                <h3>3. TLS and HTTPS Configuration</h3>
+                <p>HTTPS protects communication between clients and web servers through encryption. TLS related checks help examine aspects of a domain's secure connection configuration and identify potential weaknesses that may require further investigation. This is relevant when reviewing the security posture of publicly accessible websites.</p>
+
+                <h3>4. HTTP Security Headers and Browser Hardening</h3>
+                <p>HTTP security headers provide additional security controls for web applications. Some important headers include:</p>
+                <ul>
+                    <li>Content Security Policy</li>
+                    <li>Strict Transport Security</li>
+                    <li>X-Content-Type-Options</li>
+                    <li>X-Frame-Options</li>
+                    <li>Referrer-Policy</li>
+                </ul>
+                <p>Reviewing these headers can help identify missing security controls and opportunities to improve browser side protection. However, the presence of a security header does not automatically mean that its configuration is correct. Its actual policy and implementation also matter.</p>
+
+                <h3>5. Infrastructure and Threat Intelligence Signals</h3>
+                <p>Another interesting area is infrastructure related analysis. The DNS Health Checker also examines signals such as:</p>
+                <ul>
+                    <li>ASN reputation</li>
+                    <li>Origin IP exposure</li>
+                    <li>VPN and proxy risk</li>
+                </ul>
+                <p>These indicators can provide additional context about a domain's infrastructure. For example, origin IP exposure may be relevant when reviewing whether a website's backend infrastructure is directly accessible rather than protected behind its intended network architecture. VPN and proxy risk indicators may also provide useful context during network investigations.</p>
+
+                <h2>Understanding the Health Score and Findings</h2>
+                <p>An important part of a security assessment is understanding the difference between identifying a configuration issue and determining its actual security impact.</p>
+
+                <p>The DNS Health Checker provides an overall health score alongside findings, warnings, and suggested improvements. This approach can help users prioritize areas that require additional investigation.</p>
+
+                <p>For a practical security review, I would focus on three things:</p>
+                <ol>
+                    <li>Which checks passed successfully?</li>
+                    <li>Which configurations generated warnings or identified weaknesses?</li>
+                    <li>What recommendations were provided to address the findings?</li>
+                </ol>
+
+                <h2>Practical testing observations</h2>
+                <p>For this review, the domain tested was: <a href="https://yogsec.net">yogsec.net</a></p>
+
+                <!-- IMAGE 3 (Page 5) -->
+                <img src="images/practical.png" alt="DNS Health Score for yogsec.net" class="blog-image">
+
+                <p>The assessment produced the following observations:</p>
+                <ul>
+                    <li>DNS infrastructure: 67/110</li>
+                    <li>Email security: 34.5/50</li>
+                    <li>TLS/HTTPS: 54/90</li>
+                    <li>Security headers: 0/30</li>
+                    <li>Infrastructure intelligence: 24.5/70</li>
+                    <li>Overall health score: 180/350</li>
+                </ul>
+
+                <h2>Key Findings and What They Indicate</h2>
+                <ul>
+                    <li><strong>DNS Infrastructure:</strong> The domain resolved successfully to an IPv4 address, but DNSSEC and CAA records were not detected. The report also flagged a nameserver delegation consistency issue. These findings suggest that some DNS configuration areas may need further review.</li>
+                    <li><strong>Email Security:</strong> SPF was configured and passed, while DMARC used a QUARANTINE policy with 100% enforcement. However, MTA-STS was missing, indicating that an additional email transport security policy had not been configured.</li>
+                    <li><strong>TLS/HTTPS:</strong> The domain had a valid Let's Encrypt certificate, and TLS 1.3 was detected. However, the checker assigned a TLS grade of C and reported missing HSTS support. This suggests that HTTPS was working, but some security configuration improvements were still possible.</li>
+                    <li><strong>Security Headers:</strong> The domain received 0/30 in this category. Important headers such as Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, and Referrer-Policy were not detected. In practice, these headers provide additional browser-side protections against risks such as clickjacking, content injection, and information leakage.</li>
+                    <li><strong>Infrastructure Intelligence:</strong> The report identified OVH SAS hosting infrastructure and flagged ASN reputation and potential origin IP exposure concerns. These are infrastructure-related signals that require independent verification; they do not establish that the domain is malicious or compromised.</li>
+                </ul>
+
+                <h2>How Useful Is This During a Security Assessment?</h2>
+                <p>DNS and infrastructure analysis can provide useful information before conducting a deeper website security assessment.</p>
+
+                <p>For example, a researcher reviewing a domain may want to understand its email authentication configuration, identify missing HTTP security headers, examine TLS settings, and investigate infrastructure exposure.</p>
+
+                <p>Having these checks available in one assessment interface can make the initial review more convenient. However, automated analysis should be treated as an initial assessment rather than a replacement for manual verification and comprehensive security testing.</p>
+
+                <h2>Final Thoughts</h2>
+                <p>IP intelligence and DNS security analysis address two different but complementary areas of cybersecurity research.</p>
+
+                <p>IP lookup helps researchers understand network ownership, geolocation, ISP information, ASN details, and other information associated with an IP address. DNS Health Checker takes a broader approach by examining domain infrastructure, email security, TLS/HTTPS, HTTP security headers, and infrastructure-related intelligence signals.</p>
+
+                <p>From a cybersecurity research perspective, both types of analysis can be useful during reconnaissance, OSINT investigations, and preliminary website security assessments.</p>
+
+                <p>The most important thing is to treat automated results as investigative leads, verify important findings independently, and understand the actual security implications before drawing conclusions.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I help businesses secure their applications.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Abhinav Singwal</h5>
+                    <p>Penetration Tester</p>
+                    <p><i class="bi bi-geo-alt"></i> Meerut, Uttar Pradesh, India</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="../index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="../projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="../writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="../tools.html" class="text-decoration-none">Tools</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:abhinavsingwal@gmail.com" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 Abhinav Singwal</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

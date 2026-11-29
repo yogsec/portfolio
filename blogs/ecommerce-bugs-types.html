@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Dive: The Anatomy of E-Commerce Vulnerabilities - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .code-block {
+            background: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-4">The Anatomy of E-Commerce Vulnerabilities</h1>
+            <p class="lead mt-3">A comprehensive technical deep dive into how online stores are compromised</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 4, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+                <span class="ms-4"><i class="bi bi-clock"></i> 10 min read</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>E-commerce applications are fundamentally different from standard corporate websites or blogs. They are highly interactive, stateful, and process financial transactions. Because of this complexity, they present a massive attack surface. A single logical flaw in a checkout flow can result in direct financial loss, while a minor access control issue can lead to a catastrophic data breach affecting thousands of customers.</p>
+
+                <p>When performing penetration testing on e-commerce platforms, relying on automated scanners is a recipe for disaster. Scanners are excellent at finding missing security headers or outdated libraries, but they completely fail at understanding the business context. They do not know that applying a specific combination of promo codes yields a negative total. They do not understand the flow of a shopping cart.</p>
+
+                <p>In this deep dive, we will explore the anatomy of the most critical vulnerabilities found in modern e-commerce applications, moving beyond basic definitions to understand how they actually work in the wild.</p>
+
+                <h2>1. Business Logic Flaws: The Silent Profit Killer</h2>
+                <p>Business logic flaws are the most prevalent and damaging vulnerabilities in e-commerce. They occur when the application fails to enforce the intended rules of the business. Because they require an understanding of how the store operates, they are often completely invisible to automated scanners.</p>
+
+                <h3>The Negative Quantity Attack</h3>
+                <p>Consider a standard shopping cart request. When a user adds an item, the frontend usually sends a POST request with a JSON body containing the item ID and quantity.</p>
+                <div class="code-block">
+                    { "item_id": 105, "quantity": 1 }
+                </div>
+                <p>If the backend simply multiplies the price by the quantity without validating that the quantity is a positive integer, an attacker can intercept this request and change the quantity to a negative number, such as negative ten.</p>
+                <div class="code-block">
+                    { "item_id": 105, "quantity": -10 }
+                </div>
+                <p>When the server calculates the total, it subtracts the price ten times instead of adding it. This results in a negative total. If the payment gateway allows processing a negative amount, the attacker essentially forces the store to pay them. Alternatively, this can be used to increase inventory levels artificially if the system updates stock counts based on the cart contents.</p>
+
+                <h3>Coupon Stacking and Abuse</h3>
+                <p>Discount codes are a standard marketing tool. However, poorly implemented logic often allows attackers to stack multiple single use codes, or apply the same code multiple times, driving the total price down to zero or below. For example, if a store offers a fixed discount of twenty dollars on orders over fifty dollars, an attacker might find a way to apply that code repeatedly until the balance becomes negative.</p>
+
+                <h2>2. Broken Access Control and IDOR</h2>
+                <p>Access control is the process of determining whether a user is allowed to perform an action or view a specific resource. In e-commerce, this is most commonly broken through Insecure Direct Object References (IDOR).</p>
+
+                <h3>Viewing Unauthorized Order Details</h3>
+                <p>When a user logs in and views their order history, the application typically retrieves orders associated with their user ID. However, the code that fetches a specific order detail often looks like this:</p>
+                <div class="code-block">
+                    GET /api/orders/1452
+                </div>
+                <p>If the backend lacks a crucial authorization check to verify that the authenticated user actually owns order 1452, an attacker can simply change the number in the URL. By iterating through order IDs, they can view the full names, shipping addresses, phone numbers, and purchase histories of every customer on the platform.</p>
+
+                <h3>Modifying Other Users' Carts</h3>
+                <p>Similarly, some systems use the user ID or a cart ID in the URL to manage shopping carts across devices. If an attacker changes their cart ID to match another user's ID, they may be able to add or remove items from the victim's cart, or even hijack the cart entirely.</p>
+
+                <h2>3. Payment Gateway Bypass and Logic Manipulation</h2>
+                <p>The integration between the e-commerce platform and the payment processor is a highly sensitive area. Attackers frequently attempt to bypass the payment step entirely.</p>
+
+                <h3>The Callback Manipulation</h3>
+                <p>When a payment is made, the payment gateway (like Stripe or Razorpay) sends a callback or webhook to the store's server to confirm success. If the application trusts a callback URL parameter provided by the user, an attacker can redirect the success message to a page they control, or manipulate the request to trick the server into believing a payment was successful when it was actually declined.</p>
+
+                <h3>Race Conditions in Checkout</h3>
+                <p>A race condition occurs when the system tries to perform two or more operations at the same time, but the final outcome depends on the exact order of execution. In e-commerce, this is often seen during limited inventory sales. An attacker can send multiple simultaneous checkout requests for the last item in stock. If the application checks the inventory level before processing the payment but does not lock the inventory record, the attacker might successfully purchase the item multiple times, bypassing the stock limit.</p>
+
+                <h2>4. API Security Failures</h2>
+                <p>Modern e-commerce platforms rely heavily on APIs to power mobile apps and frontend frameworks. These APIs often expose sensitive functionality and data.</p>
+
+                <h3>Mass Assignment</h3>
+                <p>Mass assignment occurs when a developer automatically binds client-provided data to internal code variables without filtering. If an attacker notices that the user profile update API accepts a JSON payload, they might attempt to add a role parameter.</p>
+                <div class="code-block">
+                    { "name": "Attacker", "email": "test@test.com", "role": "admin" }
+                </div>
+                <p>If the backend blindly accepts this and updates the user's role to admin, the attacker has successfully escalated their privileges. This is a common flaw in poorly designed user management systems.</p>
+
+                <h2>Conclusion</h2>
+                <p>The security of an e-commerce store cannot be guaranteed by installing a Web Application Firewall or running a scanner once a year. The most critical bugs, those that directly impact revenue and customer trust, live within the business logic of the application.</p>
+
+                <p>Protecting a store requires a manual, hands-on approach. An experienced tester will walk through the application just like a regular user, but with the intent to break the rules, manipulate the flow, and look behind the curtain to see how the backend processes data.</p>
+
+                <p>If you manage an online store, do not wait for a breach to identify these flaws. Invest in manual security testing to ensure your customers' data and your revenue are protected.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I help startups and businesses find critical vulnerabilities before attackers do. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

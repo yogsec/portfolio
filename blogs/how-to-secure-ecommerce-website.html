@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Secure Your E-Commerce Website: A Practical Guide - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .checklist-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .checklist-box h4 {
+            color: #212529;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 0.5rem;
+        }
+        .checklist-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .checklist-box li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        .checklist-box li:last-child {
+            border-bottom: none;
+        }
+        .checklist-box li i {
+            color: #198754;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-4">How to Secure Your E-Commerce Website</h1>
+            <p class="lead mt-3">A practical, technical guide to protecting your store and customer data</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 8, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+                <span class="ms-4"><i class="bi bi-clock"></i> 10 min read</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>Securing an e-commerce website is not a single task. It is not something you install once and forget about. It is an ongoing process that touches every layer of your application, from the server configuration to the business logic of the checkout flow.</p>
+
+                <p>Many business owners believe that having an SSL certificate and a secure payment gateway is enough. This is a dangerous misconception. While encryption in transit is essential, it does nothing to stop an attacker from manipulating your prices, accessing other users' orders, or exploiting a vulnerable plugin.</p>
+
+                <p>This guide breaks down the most critical areas you need to address to secure your e-commerce store. It is written from the perspective of a penetration tester who has seen these flaws in the wild.</p>
+
+                <h2>1. Validate Everything on the Server Side</h2>
+                <p>The most common and damaging flaw in e-commerce applications is trusting the client. Frontend validation is for user experience, not security. Any data that comes from the browser can be manipulated using tools like Burp Suite or even the browser's developer console.</p>
+
+                <h3>Never Trust the Price</h3>
+                <p>When a user adds an item to their cart and proceeds to checkout, your frontend might send a request containing the item ID, quantity, and price. If your backend uses that price to calculate the total, an attacker can change it to one dollar.</p>
+                <p><strong>The Fix:</strong> Your backend must always fetch the current price from your database using the product ID. Calculate the total on the server, every single time. Never accept a price value from the client [citation:5].</p>
+
+                <h3>Validate Quantity and Business Logic</h3>
+                <p>An attacker can send a negative quantity for an item. If your server calculates the total by multiplying price by quantity, a negative quantity will subtract from the total, potentially allowing them to checkout for free or even create a negative balance.</p>
+                <p><strong>The Fix:</strong> Implement strict server-side validation. Ensure quantity is a positive integer greater than zero and within reasonable bounds. Recalculate all totals, taxes, and discounts on the server before processing any payment [citation:5].</p>
+
+                <h2>2. Fix Broken Access Control and IDOR</h2>
+                <p>Insecure Direct Object Reference (IDOR) is a critical vulnerability where an attacker can access resources belonging to other users by manipulating an identifier, such as an order ID or user ID in a URL.</p>
+
+                <h3>Verify Ownership on Every Request</h3>
+                <p>If your application has an endpoint like `/api/orders/1452`, you must verify that the authenticated user actually owns order 1452. If you only check that the user is logged in, any user can view any order by changing the number.</p>
+                <p><strong>The Fix:</strong> Before returning any data, compare the requested resource ID against the authenticated user's session. Only return data if the user has explicit permission. Do not rely on hiding IDs or using unpredictable numbers [citation:1].</p>
+
+                <h2>3. Protect Your Payment Page from E-Skimming</h2>
+                <p>E-skimming, also known as formjacking, is a rising threat. Attackers inject malicious JavaScript into your payment page to steal credit card details as customers type them. This often happens through compromised third-party scripts or vulnerable plugins.</p>
+                
+                <p>PCI DSS v4.0 introduced strict requirements (6.4.3 and 11.6.1) for payment pages. You must maintain an inventory of all scripts running on your payment page, confirm they are authorized, and monitor them for tampering [citation:3][citation:8].</p>
+                
+                <p><strong>The Fix:</strong> Implement a Content Security Policy (CSP) to restrict which scripts can run. Regularly audit all third-party scripts, including analytics, chat widgets, and marketing tags. Remove any script that is not absolutely necessary for the checkout process.</p>
+
+                <h2>4. Lock Down Authentication and Sessions</h2>
+                <p>Weak authentication is an open door for attackers. Common mistakes include allowing weak passwords, missing rate limiting on login attempts, and insecure session management.</p>
+
+                <div class="checklist-box">
+                    <h4>Authentication Checklist</h4>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill"></i> Enforce strong password policies (length over complexity).</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Implement rate limiting on login and password reset endpoints to prevent brute force attacks.</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Use multi-factor authentication (MFA) for all administrative accounts.</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Ensure session cookies are set with HttpOnly, Secure, and SameSite attributes.</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Regenerate session IDs after a user logs in to prevent session fixation.</li>
+                    </ul>
+                </div>
+
+                <h2>5. Keep Software Updated and Patch Quickly</h2>
+                <p>Outdated software is one of the leading causes of e-commerce breaches. This includes your CMS (like WordPress or Magento), plugins, themes, and the server software itself. When a vulnerability is disclosed, automated bots begin scanning the internet for vulnerable sites within hours.</p>
+                
+                <p><strong>The Fix:</strong> Establish a patch management process. Subscribe to security advisories for all your software. Test updates in a staging environment, but do not delay deployment for weeks. If a critical patch is released, apply it immediately [citation:2].</p>
+
+                <h2>6. Secure Your APIs</h2>
+                <p>Modern e-commerce relies heavily on APIs to power mobile apps and frontends. These APIs are often overlooked and can expose sensitive functionality.</p>
+                
+                <p>Ensure that every API endpoint requires authentication and authorization. Validate and sanitize all input. Implement rate limiting to prevent abuse. Avoid exposing sensitive data in API responses, such as internal user IDs or password hashes.</p>
+
+                <h2>7. The Most Important Step: Manual Security Testing</h2>
+                <p>Automated vulnerability scanners are useful for catching low-hanging fruit like missing security headers or outdated libraries. However, they cannot understand the business logic of your application. They will never find a flaw that allows coupon stacking, or an IDOR in your order history, or a race condition in your checkout process.</p>
+
+                <p>You need a human penetration tester to manually walk through your application, just like a real attacker would. A professional assessment will simulate real-world attacks, identify the logical flaws that automated tools miss, and provide you with a clear roadmap to fix them.</p>
+
+                <p>If you are unsure where to start, a basic security assessment is an excellent first step. It is an investment that protects your revenue, your customer data, and your brand reputation.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I help e-commerce businesses find and fix critical vulnerabilities before attackers do. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

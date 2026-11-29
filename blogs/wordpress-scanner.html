@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducing WordPress Fix: Advanced REST API Vulnerability Scanner - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .code-block {
+            background: #212529;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+        .table-dark-custom {
+            background-color: #212529;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-4">Introducing WordPress Fix</h1>
+            <p class="lead mt-3">Advanced REST API endpoint vulnerability scanner</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 5, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+                <span class="ms-4"><i class="bi bi-clock"></i> 5 min read</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>WordPress powers over forty percent of the web. Because of its massive market share, it is a constant target for automated vulnerability scanners and malicious actors. One of the most overlooked attack surfaces in WordPress is the REST API.</p>
+
+                <p>Today, I am releasing a new open source tool called <strong>WordPress Fix</strong>. It is an advanced security assessment tool designed to systematically scan WordPress websites for exposed REST API endpoints and potential security risks.</p>
+
+                <div class="mb-4">
+                    <a href="https://github.com/yogsec/wordpress-fix" target="_blank" class="btn btn-dark btn-lg"><i class="bi bi-github"></i> View on GitHub</a>
+                </div>
+
+                <h2>The Problem with Exposed REST APIs</h2>
+                <p>The WordPress REST API is a powerful feature that allows developers to interact with the site remotely. However, many plugins and themes expose custom endpoints that leak sensitive information. This includes user enumeration, private posts, configuration data, and even authentication tokens.</p>
+
+                <p>Automated scanners often miss these because they simply look for known CVEs. They do not actively enumerate the specific JSON endpoints generated by the unique combination of plugins installed on a specific site.</p>
+
+                <h2>What Makes WordPress Fix Different</h2>
+                <p>WordPress Fix is not just another vulnerability scanner. It is a targeted enumeration tool built for penetration testers and system administrators who need to see exactly what the outside world can access.</p>
+
+                <h3>Intelligent Filtering</h3>
+                <p>One of the biggest issues with API scanning is false positives. A site might return a 200 OK status code for an endpoint but include an error message in the JSON body saying authentication is required. WordPress Fix intelligently parses the JSON response. It filters out permission denied messages, empty data arrays, and WordPress API error codes. It only alerts you when genuine data is exposed.</p>
+
+                <h3>Comprehensive Payloads</h3>
+                <p>The tool comes with an extensive payload list covering core WordPress endpoints and common plugins. This includes WooCommerce, Wordfence, Yoast, Elementor, and GraphQL endpoints. It also checks for backup files, configuration exposures, and user enumeration paths.</p>
+
+                <h3>Multi Threaded Performance</h3>
+                <p>Scanning hundreds of endpoints sequentially takes time. WordPress Fix uses multi threading to scan endpoints in parallel. You can adjust the thread count based on the target server capacity to ensure fast results without causing denial of service.</p>
+
+                <h2>How to Use the Tool</h2>
+                
+                <h3>Installation</h3>
+                <p>The tool requires basic command line utilities. On Debian or Ubuntu, you can install the dependencies using apt.</p>
+                <div class="code-block">
+sudo apt-get install curl jq grep sed awk
+                </div>
+
+                <p>Next, clone the repository and make the script executable.</p>
+                <div class="code-block">
+git clone https://github.com/yogsec/wordpress-fix.git<br>
+cd wordpress-fix<br>
+chmod +x wordpress-fix.sh
+                </div>
+
+                <h3>Running a Basic Scan</h3>
+                <p>To scan a target site, simply provide the URL.</p>
+                <div class="code-block">
+./wordpress-fix.sh -u https://example.com
+                </div>
+
+                <h3>Advanced Scanning Options</h3>
+                <p>If you want to run a faster scan with custom threads and output the results to a specific file, you can use the advanced flags.</p>
+                <div class="code-block">
+./wordpress-fix.sh -u https://example.com -T 20 -t 15 -o results.txt
+                </div>
+
+                <p>Here is a quick reference of the available options.</p>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark-custom">
+                        <tr>
+                            <th>Option</th>
+                            <th>Description</th>
+                            <th>Default</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>-u, --url</td>
+                            <td>Target WordPress site URL</td>
+                            <td>Required</td>
+                        </tr>
+                        <tr>
+                            <td>-t, --timeout</td>
+                            <td>Connection timeout in seconds</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>-o, --output</td>
+                            <td>Custom output file name</td>
+                            <td>Auto generated</td>
+                        </tr>
+                        <tr>
+                            <td>-f, --file</td>
+                            <td>Custom payloads file</td>
+                            <td>payloads.txt</td>
+                        </tr>
+                        <tr>
+                            <td>-T, --threads</td>
+                            <td>Number of parallel threads</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>-v, --verbose</td>
+                            <td>Verbose output mode</td>
+                            <td>Disabled</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>Understanding the Output</h2>
+                <p>When the tool finds an active endpoint, it displays the path, the HTTP status code, the content type, and the response size. If the endpoint contains sensitive data patterns like email addresses or API keys, it triggers a warning.</p>
+                
+                <div class="code-block">
+[+] FOUND: /wp-json/wp/v2/users<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Status: 200 | Type: application/json | Size: 2KB<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Items: 10<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[!] WARNING: Sensitive data detected!
+                </div>
+
+                <p>This specific example is critical. By default, the WordPress REST API can allow anyone to list all users on the site, including administrators. Attackers use this list to launch targeted brute force attacks against the login page.</p>
+
+                <h2>Secure Your WordPress Site</h2>
+                <p>If you run this tool against your own site and find exposed data, do not panic. The tool provides clear remediation steps. You can disable the REST API for unauthenticated users, implement a Web Application Firewall to block specific endpoints, or use a security plugin to restrict access.</p>
+
+                <p>Security is an ongoing process. Running a scan after every major plugin update is a good habit. It ensures that a new feature has not accidentally exposed sensitive data to the public internet.</p>
+
+                <p>You can download the tool and read the full documentation on GitHub. Always ensure you have explicit permission before scanning any website that you do not own.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I build open source security tools and help businesses secure their applications. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

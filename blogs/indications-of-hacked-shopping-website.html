@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Warning Signs Your Shopping Website Has Been Hacked - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .warning-card {
+            background: #fff;
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .warning-card h4 {
+            color: #dc3545;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+        .warning-card p {
+            margin-bottom: 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-4">10 Warning Signs Your Shopping Website Has Been Hacked</h1>
+            <p class="lead mt-3">How to spot a breach before it destroys your business</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 10, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+                <span class="ms-4"><i class="bi bi-clock"></i> 7 min read</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>When a shopping website is compromised, the attackers do not leave a visible banner on the homepage. They operate in the shadows, quietly stealing customer data, manipulating transactions, or using your server to send spam. By the time most business owners realize what is happening, the damage is already done.</p>
+
+                <p>Recognizing the early warning signs of a breach is critical. The faster you identify the problem, the faster you can contain it. Here are ten indicators that your e-commerce site may have been hacked.</p>
+
+                <div class="warning-card">
+                    <h4>1. Unexplained Changes to the Website</h4>
+                    <p>If you notice new links, strange pop-ups, or unexpected files in your web root, this is a major red flag. Attackers often inject malicious code into JavaScript files or add hidden iframes to the footer to redirect users or serve malware. Check your admin logs for file modifications you did not authorize.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>2. Customers Report Phishing Emails</h4>
+                    <p>If your customers start receiving emails that look like they are from your store, asking them to reset their passwords or verify payment details, your customer database may have been compromised. Attackers use stolen email lists to launch targeted phishing campaigns.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>3. Sudden Drop in Traffic or SEO Rankings</h4>
+                    <p>Google and other search engines actively penalize hacked websites. If your site is suddenly flagged with a "This site may be hacked" warning in search results, or your rankings plummet overnight, attackers may have injected spam links or hidden text into your pages.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>4. Strange Admin Account Activity</h4>
+                    <p>Log in to your e-commerce admin panel and review the user list. If you see new administrator accounts that you did not create, or if existing accounts have changed permissions, an attacker has likely gained elevated access.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>5. Customers Cannot Checkout</h4>
+                    <p>If the payment gateway suddenly stops working or throws strange errors during checkout, it could be a sign that the payment configuration was altered. Attackers sometimes redirect payment gateways to their own accounts or break the flow to see how the system reacts.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>6. Unusual Server Logs</h4>
+                    <p>Review your server access logs. Look for a high volume of requests from a single IP address, strange user agents, or repeated attempts to access URLs like `/wp-admin`, `/admin`, or known vulnerability paths. A spike in 404 errors often indicates an automated vulnerability scanner probing your site.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>7. Performance Issues and Increased Resource Usage</h4>
+                    <p>If your site suddenly becomes slow or crashes frequently, and your server CPU or memory usage is maxed out, your site might be compromised. Attackers often install cryptocurrency miners or use compromised servers as part of a botnet to launch DDoS attacks.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>8. Missing Orders or Inventory Discrepancies</h4>
+                    <p>If orders are disappearing from the database, or if inventory levels are dropping without corresponding sales, it could be a sign that an attacker is manipulating the business logic. They might be creating fake orders or altering prices for their own benefit.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>9. Unexpected Charges on Your Hosting Bill</h4>
+                    <p>Hackers often use compromised servers to send massive amounts of spam email or host phishing pages. If your hosting provider sends a warning about excessive bandwidth usage or your bill suddenly spikes, it may be due to unauthorized activity on your server.</p>
+                </div>
+
+                <div class="warning-card">
+                    <h4>10. Browser Security Warnings</h4>
+                    <p>If visitors report seeing a red warning screen saying "This site is not secure" or "Malware detected," search engines or browsers have flagged your site. This usually means malicious code has been found on your pages, often caused by an injected script.</p>
+                </div>
+
+                <h2>What to Do If You Suspect a Hack</h2>
+                <p>If you see one or more of these signs, do not ignore them. Act immediately.</p>
+                <ul>
+                    <li><strong>Take the site offline:</strong> This prevents further data loss and protects your customers.</li>
+                    <li><strong>Change all passwords:</strong> Update passwords for hosting, FTP, database, admin panel, and any connected services.</li>
+                    <li><strong>Review logs:</strong> Look for the entry point and any changes made by the attacker.</li>
+                    <li><strong>Hire a professional:</strong> A forensic investigation is often necessary to fully clean the server and ensure no backdoors were left behind.</li>
+                </ul>
+
+                <p>Prevention is always better than cure. Regular manual security testing will identify the flaws that automated tools miss, ensuring your store remains a safe place for your customers to shop.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I help e-commerce businesses identify vulnerabilities and recover from security incidents. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

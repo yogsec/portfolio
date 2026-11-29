@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Website Got Hacked: A Post-Mortem - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .quote-box {
+            background: #f1f3f5;
+            border-left: 4px solid #dc3545;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #495057;
+        }
+        .timeline-box {
+            border-left: 3px solid #212529;
+            padding-left: 1.5rem;
+            margin-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        .timeline-box h4 {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-4">My Shopping Website Got Hacked</h1>
+            <p class="lead mt-3">A first-hand account of a breach, the investigation, and the recovery</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 9, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+                <span class="ms-4"><i class="bi bi-clock"></i> 9 min read</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>It started with a customer support ticket. A regular buyer was trying to check out, but the payment gateway kept throwing an error. Within an hour, the trickle of complaints became a flood. Then the emails started. Customers were receiving phishing emails claiming to be from our store, offering them a refund if they clicked a link and entered their banking details.</p>
+
+                <p>That was the moment it hit me. We had been hacked.</p>
+
+                <div class="quote-box">
+                    "A data breach is not just a technical failure. It is a direct assault on the trust your customers have placed in you."
+                </div>
+
+                <p>This is the story of how my e-commerce platform was compromised, the forensic investigation that followed, and the hard lessons learned. I am sharing this so other store owners can avoid the same fate.</p>
+
+                <h2>The Discovery: The Illusion of Normalcy</h2>
+                <p>When you build an online store, you obsess over the frontend. The design, the user flow, the loading speeds. Everything looks perfect from the outside. But a compromised system rarely announces itself. The homepage loads fine. The product images are there. But underneath, the architecture is rotting.</p>
+                
+                <p>Our first clue was the payment gateway logs. Transactions were failing because the callback URLs, which the server uses to confirm a successful payment, had been altered. An attacker had gained access to our database and modified the configuration table. They were redirecting the payment success webhooks to their own server.</p>
+
+                <h2>The Forensic Investigation</h2>
+                <p>I immediately took the site offline. What followed was a 48 hour forensic deep dive. Here is exactly how the chain of events unfolded.</p>
+
+                <div class="timeline-box">
+                    <h4>Step 1: The Entry Point (The Vulnerable Plugin)</h4>
+                    <p>We traced the initial access to an outdated third party plugin. The plugin had a known SQL Injection vulnerability that was patched three months prior. Because we had delayed our update cycle, the door was left unlocked. The attacker used a simple automated script to exploit the flaw and dump the user table.</p>
+                </div>
+
+                <div class="timeline-box">
+                    <h4>Step 2: Privilege Escalation (The Admin Takeover)</h4>
+                    <p>Having access to the database, the attacker found an administrative user account. Because we were not enforcing Two Factor Authentication, they were able to crack the weak password using a simple dictionary attack. Once logged in, they had full control of the store.</p>
+                </div>
+
+                <div class="timeline-box">
+                    <h4>Step 3: Exfiltration and Persistence</h4>
+                    <p>The attacker exported the customer database, including names, addresses, phone numbers, and order histories. They then installed a hidden backdoor script in a seemingly harmless image directory. This allowed them to regain access even after we changed all the passwords.</p>
+                </div>
+
+                <h2>The Aftermath: The True Cost of the Breach</h2>
+                <p>When most people think of a hack, they think of stolen money. While we did lose revenue due to downtime, the financial cost was only a small part of the damage.</p>
+
+                <h3>Reputation Damage</h3>
+                <p>We had to send a mandatory breach notification email to every single customer. The backlash was immediate. Our social media was flooded with angry messages. Many customers demanded their accounts be deleted. We lost years of brand equity in a single day. Trust is incredibly hard to build and can be destroyed in seconds.</p>
+
+                <h3>Regulatory Scrutiny</h3>
+                <p>Because personally identifiable information was leaked, we faced a formal investigation from data protection authorities. The legal fees and potential fines were astronomical. We had to hire a legal team to guide us through the compliance fallout.</p>
+
+                <h2>The Hard Lessons Learned</h2>
+                <p>Rebuilding the site was the easy part. Rebuilding the business was much harder. Looking back, there were three fundamental mistakes we made that allowed this to happen.</p>
+
+                <h3>1. We Trusted Automated Scanners Too Much</h3>
+                <p>We ran a vulnerability scanner every month. It usually came back green. But scanners do not understand the context of your application. The SQL injection was in a specific parameter that the scanner missed. It did not simulate the multi step process required to find the flaw. We assumed that because the scanner found nothing, we were safe. We were wrong.</p>
+
+                <h3>2. We Ignored Access Control</h3>
+                <p>Our admin panel was protected by a simple password. We did not realize that the API endpoints powering the panel were exposed to the public internet. We assumed that because the panel was hidden behind a URL, it was secure. This reliance on security through obscurity is a fatal flaw.</p>
+
+                <h3>3. We Did Not Have a Response Plan</h3>
+                <p>When the hack happened, we panicked. We did not know who to call or how to contain the damage. We wasted hours trying to figure out what to do. Having a pre prepared incident response plan is critical. Knowing how to isolate the server, how to communicate with customers, and who to contact for forensic assistance can save days of chaos.</p>
+
+                <h2>The Road to Recovery</h2>
+                <p>We survived, but it took months. We rebuilt the infrastructure from scratch. We implemented strict access controls, enforced Multi Factor Authentication for all staff, and completely overhauled our payment logic. Most importantly, we hired a professional penetration tester to perform a manual, in depth audit of the new system.</p>
+
+                <p>If you are running an e-commerce store today, do not wait for the customer complaints to start. Do not wait for the phishing emails. Security is not a feature you add later. It is the foundation of your entire platform. Assume that you are a target, and act accordingly.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I help businesses recover from breaches and secure their infrastructure against future attacks. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

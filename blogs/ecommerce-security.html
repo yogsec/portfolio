@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Your E-Commerce Store is a Target - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 5rem 0 3rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            border-radius: 4px;
+        }
+        .cta-box {
+            background: #f4f6f8;
+            border: 1px solid #dee2e6;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-5">Why Your E-Commerce Store is a Target</h1>
+            <p class="lead mt-3">The hidden risks of online shopping platforms and how to secure them</p>
+            <div class="text-secondary mt-4">
+                <span class="me-3"><i class="bi bi-calendar3"></i> November 2, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>E-commerce websites are the backbone of modern business. They process payments, store personal data, and manage inventory. Because of this, they are highly attractive targets for malicious actors. A single flaw in a shopping cart or checkout process can lead to devastating data breaches and financial loss.</p>
+
+                <h2>The Most Common E-Commerce Vulnerabilities</h2>
+                <p>When I perform penetration testing on online stores, I frequently find the same classes of bugs. Automated scanners rarely catch these because they require an understanding of how the business logic works.</p>
+                
+                <ul>
+                    <li><strong>Business Logic Flaws:</strong> Attackers can manipulate prices, apply discount codes multiple times, or use negative quantities during checkout to generate credit or bypass payments entirely.</li>
+                    <li><strong>Insecure Direct Object References (IDOR):</strong> If order numbers or user profiles are predictable, an attacker can change a URL parameter to view other customers' private data, including their addresses and purchase history.</li>
+                    <li><strong>Broken Access Control:</strong> Normal users might be able to access administrative endpoints or modify other users' shopping carts if proper authorization checks are missing on the server side.</li>
+                    <li><strong>Cross-Site Scripting (XSS):</strong> If product reviews or user profiles are not properly sanitized, attackers can inject malicious scripts to steal session cookies from administrators.</li>
+                </ul>
+
+                <h2>Why Automated Scanners Are Not Enough</h2>
+                <p>Many store owners rely on automated vulnerability scanners to test their security. While these tools are useful for finding missing security headers or outdated software, they cannot understand the context of your application.</p>
+                
+                <p>A scanner does not know that applying two different promo codes together gives away a product for free. It will not notice that a negative number in the quantity field results in a negative total. Finding these issues requires manual testing and an attacker mindset.</p>
+
+                <h2>Securing Your Store Should Not Be Expensive</h2>
+                <p>I often speak with small business owners who assume that professional security testing is out of their budget. They think that only large corporations can afford to hire a penetration tester. This mindset leaves them exposed to unnecessary risk.</p>
+
+                <p>To help startups and growing businesses, I am offering a comprehensive security check for your e-commerce platform for just twenty dollars. This service is designed to identify the critical logic flaws and access control issues that automated tools miss.</p>
+
+                <p>In this affordable package, I will manually test your checkout flow, check for IDOR vulnerabilities in your order system, and verify that your user data is properly protected. You will receive a clear report detailing the risks and how to fix them.</p>
+
+                <!-- CTA Box -->
+                <div class="cta-box">
+                    <h3 class="fw-bold mb-3">Protect Your Customers Today</h3>
+                    <p class="mb-4 text-muted">Do not wait for a breach to find out your store is vulnerable. Get a professional manual security assessment for just $20.</p>
+                    <a href="../contact.html" class="btn btn-dark btn-lg px-5">Get Security Check for $20</a>
+                </div>
+
+                <p class="mt-5">Security is an investment in your brand's reputation. Customers trust you with their personal and financial information. Make sure you are doing everything possible to keep it safe.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-person fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted small">Penetration Tester and Founder of YogSec. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

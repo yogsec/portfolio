@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Scan Your E-Commerce Website for Vulnerabilities - YogSec</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .blog-header {
+            background: #212529;
+            color: white;
+            padding: 6rem 0 4rem 0;
+            margin-bottom: 3rem;
+        }
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+        }
+        .blog-content h2 {
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+        .blog-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.5rem;
+        }
+        .author-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+        .tool-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .tool-box h4 {
+            color: #212529;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .tool-box p {
+            margin-bottom: 0;
+            font-size: 1rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="blog-header">
+        <div class="container text-center">
+            <h1 class="fw-bold display-4">How to Scan Your E-Commerce Website</h1>
+            <p class="lead mt-3">A practical guide to finding vulnerabilities before the hackers do</p>
+            <div class="text-secondary mt-4">
+                <span class="me-4"><i class="bi bi-calendar3"></i> November 11, 2026</span>
+                <span><i class="bi bi-person"></i> Abhinav Singwal</span>
+                <span class="ms-4"><i class="bi bi-clock"></i> 8 min read</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 blog-content">
+                
+                <p>Scanning an e-commerce website is not about pressing a single button and waiting for a green checkmark. It is a multi-layered process that combines automated tools with manual inspection. While automated scanners are excellent at finding known signatures and misconfigurations, they cannot understand the business logic of your shopping cart, your checkout flow, or your custom discount system.</p>
+
+                <p>If you want to find the vulnerabilities that actually lead to data breaches and financial loss, you need a structured approach. Here is how to effectively scan and assess your e-commerce platform.</p>
+
+                <h2>Phase 1: Automated Vulnerability Scanning</h2>
+                <p>Automated scanning is the first step. It helps you identify low-hanging fruit, such as outdated software, missing security headers, and known CVEs in your plugins or libraries. It is fast and covers a wide surface area.</p>
+
+                <div class="tool-box">
+                    <h4>OWASP ZAP (Zed Attack Proxy)</h4>
+                    <p>A free, open source tool that acts as an intercepting proxy. You can browse your store while it records the traffic, and then run an automated active scan to find issues like cross site scripting, SQL injection, and insecure cookies.</p>
+                </div>
+
+                <div class="tool-box">
+                    <h4>Burp Suite (Community or Professional)</h4>
+                    <p>The industry standard for web security testing. The Community edition is free and offers manual interception, while the Professional edition includes a powerful automated scanner that integrates deeply with your manual testing workflow.</p>
+                </div>
+
+                <div class="tool-box">
+                    <h4>Nikto</h4>
+                    <p>A command line scanner that looks for dangerous files, outdated server software, and specific misconfigurations. It is fast and noisy but can quickly reveal if your server is leaking information.</p>
+                </div>
+
+                <p><strong>Important:</strong> Never run active scans against a live production environment during business hours. Automated scans send thousands of requests and can disrupt the service, especially if you have rate limiting or a Web Application Firewall that blocks the scanner's IP. Always scan a staging environment or run scans during maintenance windows.</p>
+
+                <h2>Phase 2: Manual Logic and Access Control Testing</h2>
+                <p>This is where the real value lies. Automated tools cannot find logic flaws. You must manually interact with the application like a real user, but with the intent to break the rules.</p>
+
+                <h3>Testing Access Control</h3>
+                <p>Create two accounts, one as an attacker and one as a victim. Place an order on the victim account. Then, using the attacker account, attempt to access the victim's order by changing the order ID in the URL or the API request. If you can see the other user's data, you have found an IDOR vulnerability.</p>
+
+                <h3>Testing Business Logic</h3>
+                <p>Add an item to your cart. Intercept the checkout request using Burp Suite. Change the price of the item to one dollar, or change the quantity to a negative number. If the server accepts the request and processes the order, your business logic is broken.</p>
+
+                <p>Try applying discount codes in unexpected combinations. Can you apply a code that is meant for first time buyers to an existing account? Can you stack multiple codes to bring the total to zero?</p>
+
+                <h2>Phase 3: API Security Testing</h2>
+                <p>Modern e-commerce stores rely heavily on APIs to power the frontend and mobile apps. If your APIs are not properly secured, attackers can bypass the frontend entirely.</p>
+
+                <p>Use tools like Postman to send direct requests to your API endpoints. Check if the API returns sensitive data, such as password hashes or internal user IDs. Check if the API enforces authentication and authorization for every request. A common mistake is leaving an endpoint like <code>/api/admin/users</code> completely unauthenticated.</p>
+
+                <h2>Phase 4: Checking for Sensitive Data Exposure</h2>
+                <p>Look for files that should never be publicly accessible. Attackers often check for backup files, configuration files, and debug logs.</p>
+                
+                <ul>
+                    <li>Try accessing <code>/backup.zip</code>, <code>/.env</code>, or <code>/wp-config.php</code>.</li>
+                    <li>Check if directory listing is enabled on your image folders. If you can see a list of files, you might be able to find sensitive documents.</li>
+                    <li>Review your error pages. Do they reveal stack traces, database queries, or server paths? Detailed error messages are a goldmine for attackers.</li>
+                </ul>
+
+                <h2>Phase 5: Continuous Monitoring</h2>
+                <p>Scanning once a year is not enough. Your store is constantly changing. You install new plugins, update your theme, and add new features. Every change introduces new potential vulnerabilities.</p>
+
+                <p>Implement a routine. Scan your staging environment after every major update. Monitor your logs for suspicious activity, such as multiple 404 errors from a single IP or repeated failed login attempts. Subscribe to security advisories for your platform and apply patches promptly.</p>
+
+                <h2>Conclusion</h2>
+                <p>Scanning your e-commerce website is a critical part of maintaining a secure business. By combining automated tools with manual testing, you can identify the flaws that would otherwise go unnoticed. If you lack the technical expertise to perform a manual assessment, hiring a professional penetration tester is an investment that will save you from the devastating costs of a breach.</p>
+
+                <!-- Author Box -->
+                <div class="author-box d-flex align-items-center">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 70px; height: 70px; flex-shrink: 0;">
+                        <i class="bi bi-person fs-2"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1 fw-bold">Abhinav Singwal</h5>
+                        <p class="mb-0 text-muted">Penetration Tester and Founder of YogSec. I help e-commerce businesses identify vulnerabilities through manual security assessments. Based in Meerut, India.</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <a href="../blogs.html" class="btn btn-outline-dark px-4"><i class="bi bi-arrow-left"></i> Back to Blogs</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+     <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-email-alt"></i>admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
