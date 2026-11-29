@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yogsec.net - Labs</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Page specific styles to override conflicts -->
+    <style>
+        body { background-color: #f4f6f8 !important; }
+        
+        .page-header {
+            background: #ffffff;
+            padding: 7rem 0 4rem 0;
+            border-bottom: 1px solid #eaeaea;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .page-header .badge-top {
+            background: #212529;
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            color: #212529 !important; 
+            font-weight: 800;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        .page-header p {
+            color: #6c757d !important;
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 1.5rem auto;
+        }
+        .stat-pill {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 5px;
+        }
+
+        /* Card Styles */
+        .lab-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+        .lab-card-body {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+        .lab-icon-box {
+            width: 55px;
+            height: 55px;
+            background: #f1f3f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #212529;
+            margin-bottom: 1.5rem;
+        }
+        .lab-title {
+            color: #212529 !important;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+        .lab-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            margin-bottom: 1.2rem;
+        }
+        .tag-lang {
+            background: #e9ecef;
+            color: #495057;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .tag-type {
+            background: #212529;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .lab-desc {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid #eaeaea;
+            padding-top: 1.5rem;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #495057;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        .feature-list li i { color: #198754; margin-top: 3px; }
+        
+        .lab-card-footer {
+            padding: 1.5rem 2rem;
+            background: #fafafa;
+            border-top: 1px solid #eaeaea;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-launch {
+            background: #0d6efd;
+            color: white;
+            border: none;
+        }
+        .btn-launch:hover { background: #0b5ed7; color: white; }
+        .btn-github {
+            background: #212529;
+            color: white;
+            border: none;
+        }
+        .btn-github:hover { background: #000000; color: white; }
+
+        /* How To Section */
+        .howto-section {
+            padding: 5rem 0;
+            margin-top: 2rem;
+        }
+        .howto-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            border: 1px solid #eaeaea;
+            height: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .step-num {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #212529;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .howto-card h5 { color: #212529 !important; font-weight: 700; margin-top: 1rem; }
+        .howto-card p { color: #6c757d; font-size: 0.95rem; }
+        .code-block {
+            background: #f1f3f5;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            color: #d63384;
+            display: block;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="writeups.html">dev.to</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="badge-top">
+                <i class="bi bi-bug me-1"></i> Interactive Security Labs
+            </div>
+            <h1>Vulnerable Applications</h1>
+            <p>Practice your hacking skills on intentionally vulnerable web apps. Legal, safe, and open source environments.</p>
+            
+            <div class="mt-4">
+                <span class="stat-pill"><i class="bi bi-box"></i> 5 Target Labs</span>
+                <span class="stat-pill"><i class="bi bi-shield-check"></i> Legal Practice</span>
+                <span class="stat-pill"><i class="bi bi-code-slash"></i> Open Source</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Labs Grid -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            
+            <!-- Lab 1: VulnShop -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lab-card">
+                    <div class="lab-card-body">
+                        <div class="lab-icon-box">
+                            <i class="bi bi-cart3"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 class="lab-title">VulnShop</h3>
+                        </div>
+                        <div class="lab-tags">
+                            <span class="tag-lang">Node.js</span>
+                            <span class="tag-type">E-Commerce</span>
+                        </div>
+                        <p class="lab-desc">A fully functional e-commerce platform deliberately built with multiple security vulnerabilities including IDOR, logic flaws, and XSS.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> IDOR & Broken Access Control</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Business Logic Flaws</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Reflected XSS</li>
+                        </ul>
+                    </div>
+                    <div class="lab-card-footer">
+                        <a href="https://vulnshop.yogsec.net" target="_blank" class="btn-action btn-launch">
+                            <i class="bi bi-box-arrow-up-right"></i> Launch Lab
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 2: XSS Labs -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lab-card">
+                    <div class="lab-card-body">
+                        <div class="lab-icon-box">
+                            <i class="bi bi-code-square"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 class="lab-title">XSS Labs</h3>
+                        </div>
+                        <div class="lab-tags">
+                            <span class="tag-lang">HTML/JS</span>
+                            <span class="tag-type">Web Security</span>
+                        </div>
+                        <p class="lab-desc">A dedicated environment to learn and practice Cross-Site Scripting. Covers Reflected, Stored, and DOM-based XSS scenarios.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Reflected XSS</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Stored XSS</li>
+                            <li><i class="bi bi-check-circle-fill"></i> DOM-based XSS</li>
+                        </ul>
+                    </div>
+                    <div class="lab-card-footer">
+                        <a href="https://yogsec.github.io/xss-labs/" target="_blank" class="btn-action btn-launch">
+                            <i class="bi bi-box-arrow-up-right"></i> Launch Lab
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 3: Vulnerable Shopping Cart -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lab-card">
+                    <div class="lab-card-body">
+                        <div class="lab-icon-box">
+                            <i class="bi bi-bag-dash"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 class="lab-title">Vulnerable Shopping Cart</h3>
+                        </div>
+                        <div class="lab-tags">
+                            <span class="tag-lang">PHP</span>
+                            <span class="tag-type">Web App</span>
+                        </div>
+                        <p class="lab-desc">A simplified shopping cart application focused on common logic vulnerabilities like price manipulation and negative quantity attacks.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Price Tampering</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Negative Quantity</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cart Manipulation</li>
+                        </ul>
+                    </div>
+                    <div class="lab-card-footer">
+                        <a href="https://yogsec.github.io/Vulnerable-Shopping-Cart/" target="_blank" class="btn-action btn-launch">
+                            <i class="bi bi-box-arrow-up-right"></i> Launch Lab
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 4: Vulnerable Login -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lab-card">
+                    <div class="lab-card-body">
+                        <div class="lab-icon-box">
+                            <i class="bi bi-key"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 class="lab-title">Vulnerable Login</h3>
+                        </div>
+                        <div class="lab-tags">
+                            <span class="tag-lang">PHP</span>
+                            <span class="tag-type">Authentication</span>
+                        </div>
+                        <p class="lab-desc">An authentication portal designed to demonstrate flaws in login mechanisms, including SQL Injection and brute force vulnerabilities.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> SQL Injection Auth Bypass</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Username Enumeration</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Lack of Rate Limiting</li>
+                        </ul>
+                    </div>
+                    <div class="lab-card-footer">
+                        <a href="https://yogsec.github.io/Vulnerable-Login/" target="_blank" class="btn-action btn-launch">
+                            <i class="bi bi-box-arrow-up-right"></i> Launch Lab
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 5: Open Redirect -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lab-card">
+                    <div class="lab-card-body">
+                        <div class="lab-icon-box">
+                            <i class="bi bi-signpost-split"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 class="lab-title">Open Redirect</h3>
+                        </div>
+                        <div class="lab-tags">
+                            <span class="tag-lang">HTML/PHP</span>
+                            <span class="tag-type">Web Security</span>
+                        </div>
+                        <p class="lab-desc">A simple lab environment to understand and practice exploiting Open Redirect vulnerabilities often used in phishing campaigns.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Unvalidated Redirects</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Phishing Vectors</li>
+                            <li><i class="bi bi-check-circle-fill"></i> URL Manipulation</li>
+                        </ul>
+                    </div>
+                    <div class="lab-card-footer">
+                        <a href="https://yogsec.github.io/Open-Redirect/" target="_blank" class="btn-action btn-launch">
+                            <i class="bi bi-box-arrow-up-right"></i> Launch Lab
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-envelope"></i> admin@yogsec.net</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-3 border-top">
+                <small> 2026 yogsec</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

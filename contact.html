@@ -3,135 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Abhinav Singwal - Bug Hunter & API Pentester</title>
+    <title>Contact - YogSec</title>
     <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { background-color: #f4f6f8 !important; }
+        
+        .page-header {
+            background: #ffffff;
+            padding: 7rem 0 4rem 0;
+            border-bottom: 1px solid #eaeaea;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-header .badge-top {
+            background: #212529;
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            color: #212529 !important; 
+            font-weight: 800;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .page-header p {
+            color: #6c757d !important;
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Form Layout */
+        .contact-wrapper {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        /* Left Info Panel */
+        .contact-info {
+            background: #212529;
+            color: white;
+            padding: 3rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-info h3 {
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info p {
+            color: #adb5bd;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        .info-item i {
+            font-size: 1.5rem;
+            color: #198754;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        .info-item h5 {
+            margin: 0 0 5px 0;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .info-item p {
+            margin: 0;
+            color: #adb5bd;
+            font-size: 0.95rem;
+        }
+
+        /* Right Form Panel */
+        .contact-form {
+            padding: 3rem;
+        }
+        .contact-form h3 {
+            color: #212529;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.95rem;
+        }
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            background-color: #f8f9fa;
+        }
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: #198754;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+        }
+        .btn-submit {
+            background: #198754;
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            width: 100%;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-submit:hover {
+            background: #146c43;
+            color: white;
+        }
+        
+        #statusMessage {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .status-success { background: #d1e7dd; color: #0f5132; }
+        .status-error { background: #f8d7da; color: #842029; }
+    </style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Abhinav Singwal</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <a class="navbar-brand fw-bold" href="index.html">yogsec.net</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarMain">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="labs.html">Labs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="writeups.html">Writeups & Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="writeups.html">dev.to</a></li>
                     <li class="nav-item"><a class="nav-link" href="tools.html">Tools</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Contact Section -->
-    <section class="contact-section">
+    <!-- Page Header -->
+    <section class="page-header">
         <div class="container">
-            <div class="row g-5">
-                <!-- Contact Info Column -->
-                <div class="col-lg-5">
-                    <div class="contact-info-card">
-                        <div class="contact-badge">
-                            <i class="bi bi-chat-dots"></i> Get in Touch
-                        </div>
-                        <h1 class="fw-bold mt-3">Let's Work Together</h1>
-                        <p class="text-secondary mb-4">
-                            Have a project in mind? Looking for a VAPT professional? 
-                            Or just want to discuss security? I'd love to hear from you.
-                        </p>
+            <div class="badge-top">
+                <i class="bi bi-chat-dots me-1"></i> Get in Touch
+            </div>
+            <h1>Contact Us</h1>
+            <p>Have a question about our services, or need to report a vulnerability? Send us a message.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="contact-wrapper">
+                    <div class="row g-0">
                         
-                        <div class="contact-details">
-                            <div class="contact-detail-item">
-                                <div class="contact-icon">
+                        <!-- Left Side: Info -->
+                        <div class="col-md-5">
+                            <div class="contact-info">
+                                <h3>Let's Talk Security</h3>
+                                <p>Whether you need a penetration test, a security audit, or just have a question, we are here to help.</p>
+                                
+                                <div class="info-item">
                                     <i class="bi bi-envelope-fill"></i>
+                                    <div>
+                                        <h5>Email</h5>
+                                        <p>admin@yogsec.net</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h6>Email Me At</h6>
-                                    <p>abhinavsingwal@gmail.com</p>
+                                
+                                <div class="info-item">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    <div>
+                                        <h5>Location</h5>
+                                        <p>Meerut, Uttar Pradesh, India</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="contact-detail-item">
-                                <div class="contact-icon">
-                                    <i class="bi bi-github"></i>
-                                </div>
-                                <div>
-                                    <h6>GitHub</h6>
-                                    <p>github.com/yogsec</p>
-                                </div>
-                            </div>
-                            <div class="contact-detail-item">
-                                <div class="contact-icon">
-                                    <i class="bi bi-linkedin"></i>
-                                </div>
-                                <div>
-                                    <h6>LinkedIn</h6>
-                                    <p>linkedin.com/in/abhinavsingwal</p>
-                                </div>
-                            </div>
-                            <div class="contact-detail-item">
-                                <div class="contact-icon">
-                                    <i class="bi bi-dev-to"></i>
-                                </div>
-                                <div>
-                                    <h6>dev.to</h6>
-                                    <p>dev.to/abhinavsingwal</p>
+                                
+                                <div class="info-item">
+                                    <i class="bi bi-clock-fill"></i>
+                                    <div>
+                                        <h5>Response Time</h5>
+                                        <p>Within 24 business hours</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="contact-availability mt-4">
-                            <i class="bi bi-check-circle-fill text-success"></i>
-                            <span>Available for freelance & remote opportunities</span>
+
+                        <!-- Right Side: Form -->
+                        <div class="col-md-7">
+                            <div class="contact-form">
+                                <h3>Send a Message</h3>
+                                
+                                <!-- Web3Forms Integration -->
+                                <!-- Note: Replace YOUR_ACCESS_KEY_HERE with your actual key from web3forms.com -->
+                                <form id="contactForm">
+                                    <input type="hidden" name="access_key" value="19edbda9-31c6-4dd3-9ed1-299067e38ecb">
+                                    <input type="hidden" name="subject" value="New Contact from YogSec.net">
+                                    <input type="hidden" name="from_name" value="YogSec Website">
+                                    <input type="checkbox" name="botcheck" class="d-none" style="display: none;">
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Full Name</label>
+                                            <input type="text" name="name" class="form-control" placeholder="John Doe" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email Address</label>
+                                            <input type="email" name="email" class="form-control" placeholder="john@example.com" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Subject</label>
+                                            <input type="text" name="subject" class="form-control" placeholder="How can we help you?" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Message</label>
+                                            <textarea name="message" class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+                                        </div>
+                                        <div class="col-12 mt-4">
+                                            <button type="submit" id="submitBtn" class="btn-submit">
+                                                <i class="bi bi-send-fill me-2"></i> Send Message
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="statusMessage"></div>
+                                </form>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                
-                <!-- Contact Form Column -->
-                <div class="col-lg-7">
-                    <div class="contact-form-card">
-                        <h3 class="fw-bold mb-4">Send me a message</h3>
-                        
-                        <!-- EmailJS Form - No page refresh -->
-                        <form id="contactForm">
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">Full Name</label>
-                                    <input type="text" name="from_name" id="from_name" class="form-control" placeholder="John Doe" required>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">Email Address</label>
-                                    <input type="email" name="from_email" id="from_email" class="form-control" placeholder="john@example.com" required>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label">Subject</label>
-                                <input type="text" name="subject" id="subject" class="form-control" placeholder="VAPT Consultation / Bug Bounty / Collaboration">
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label class="form-label">Message</label>
-                                <textarea name="message" id="message" class="form-control" rows="6" placeholder="Tell me about your project or requirement..." required></textarea>
-                            </div>
-                            
-                            <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
-                                <i class="bi bi-send-fill"></i> Send Message
-                            </button>
-                            
-                            <!-- Status Message -->
-                            <div id="formStatus" class="mt-3" style="display: none;"></div>
-                            
-                            <p class="text-muted small text-center mt-3">
-                                <i class="bi bi-shield-check"></i> Your information is safe and will not be shared
-                            </p>
-                        </form>
+
                     </div>
                 </div>
             </div>
@@ -139,137 +269,88 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer mt-5">
         <div class="container">
             <div class="row">
                 <div class="col-md-6">
-                    <h5>Abhinav Singwal</h5>
-                    <p>Bug Hunter | API Pentester | VAPT Enthusiast</p>
-                    <p><i class="bi bi-geo-alt"></i> Meerut, Uttar Pradesh, India</p>
+                    <h5>yogsec.net</h5>
+                    <p><i class="bi bi-envelope"></i> admin@yogsec.net</p>
                 </div>
                 <div class="col-md-3">
                     <h5>Quick Links</h5>
                     <ul class="list-unstyled">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="projects.html">Projects</a></li>
-                        <li><a href="writeups.html">Writeups</a></li>
-                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="projects.html" class="text-decoration-none">Projects</a></li>
+                        <li><a href="tools.html" class="text-decoration-none">Tools</a></li>
+                        <li><a href="writeups.html" class="text-decoration-none">Writeups</a></li>
+                        <li><a href="contact.html" class="text-decoration-none">Contact</a></li>
+                        <li><a href="terms.html" class="text-decoration-none">Terms</a></li>
+                        <li><a href="privacy.html" class="text-decoration-none">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="col-md-3">
                     <h5>Connect</h5>
                     <ul class="list-unstyled">
-                        <li><a href="https://github.com/yogsec" target="_blank">GitHub</a></li>
-                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank">LinkedIn</a></li>
-                        <li><a href="https://dev.to/abhinavsingwal" target="_blank">dev.to</a></li>
+                        <li><a href="https://github.com/yogsec" target="_blank" class="text-decoration-none">Github</a></li>
+                        <li><a href="https://x.com/yogsec" target="_blank" class="text-decoration-none">x.com</a></li>
+                        <li><a href="https://threads.com/abhinav_singwal" target="_blank" class="text-decoration-none">Threads</a></li>
+                        <li><a href="https://linkedin.com/in/abhinavsingwal" target="_blank" class="text-decoration-none">LinkedIn</a></li>
+                        <li><a href="mailto:admin@yogsec.net" class="text-decoration-none">Email</a></li>
                     </ul>
                 </div>
             </div>
             <div class="text-center pt-4 mt-3 border-top">
-                <small>2025 Abhinav Singwal | Built with Bootstrap & vanilla JS</small>
+                <small> 2026 yogsec</small>
             </div>
         </div>
     </footer>
 
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- EmailJS Configuration -->
+    <!-- Script to handle form submission -->
     <script>
-        // ============================================
-        // IMPORTANT: Replace these with your actual keys
-        // Get them from: https://dashboard.emailjs.com/
-        // ============================================
-        
-        // Step 1: Replace with your Public Key
-        const EMAILJS_PUBLIC_KEY = "bK1zMClo5_xI_KK90";
-        
-        // Step 2: Replace with your Service ID
-        const EMAILJS_SERVICE_ID = "service_tk8vrkn";
-        
-        // Step 3: Replace with your Template ID
-        const EMAILJS_TEMPLATE_ID = "template_85wo74d";
-        
-        // Initialize EmailJS
-        (function() {
-            emailjs.init({
-                publicKey: EMAILJS_PUBLIC_KEY,
-            });
-        })();
-        
-        // Form submission handler
-        document.getElementById('contactForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            const formStatus = document.getElementById('formStatus');
-            
-            // Get form values
-            const from_name = document.getElementById('from_name').value;
-            const from_email = document.getElementById('from_email').value;
-            const subject = document.getElementById('subject').value || 'New Contact from Portfolio';
-            const message = document.getElementById('message').value;
-            
-            // Prepare template parameters
-            const templateParams = {
-                from_name: from_name,
-                from_email: from_email,
-                subject: subject,
-                message: message,
-                to_name: 'Abhinav Singwal',
-                reply_to: from_email
-            };
-            
-            // Show loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
-            formStatus.style.display = 'block';
-            formStatus.className = 'alert alert-info';
-            formStatus.innerHTML = '<i class="bi bi-envelope-paper"></i> Sending your message...';
-            
-            // Send email using EmailJS
-            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-                .then(function(response) {
-                    console.log('SUCCESS!', response.status, response.text);
-                    
-                    // Success message
-                    formStatus.className = 'alert alert-success';
-                    formStatus.innerHTML = '<i class="bi bi-check-circle-fill"></i> Message sent successfully! I will get back to you soon.';
-                    
-                    // Reset form
-                    document.getElementById('contactForm').reset();
-                    
-                    // Reset button
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="bi bi-send-fill"></i> Send Message';
-                    
-                    // Hide success message after 5 seconds
-                    setTimeout(function() {
-                        formStatus.style.display = 'none';
-                    }, 5000);
-                })
-                .catch(function(error) {
-                    console.log('FAILED...', error);
-                    
-                    // Error message
-                    formStatus.className = 'alert alert-danger';
-                    formStatus.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Failed to send message. Please try again or email me directly at abhinavsingwal@gmail.com';
-                    
-                    // Reset button
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="bi bi-send-fill"></i> Send Message';
-                    
-                    // Hide error message after 5 seconds
-                    setTimeout(function() {
-                        formStatus.style.display = 'none';
-                    }, 5000);
+        document.getElementById('contactForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('statusMessage');
+            const originalBtnText = btn.innerHTML;
+
+            // Disable button and show loading
+            btn.disabled = true;
+            btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i> Sending...';
+            status.style.display = 'none';
+
+            const formData = new FormData(this);
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
                 });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    status.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i> Message sent successfully! We will reply soon.';
+                    status.className = 'status-success';
+                    status.style.display = 'block';
+                    this.reset(); // Clear the form
+                } else {
+                    status.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i> Error: ' + result.message;
+                    status.className = 'status-error';
+                    status.style.display = 'block';
+                }
+            } catch (error) {
+                status.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i> Network error. Please try again.';
+                status.className = 'status-error';
+                status.style.display = 'block';
+            } finally {
+                // Restore button
+                btn.disabled = false;
+                btn.innerHTML = originalBtnText;
+            }
         });
     </script>
-    
-    <script src="script.js"></script>
 </body>
 </html>
